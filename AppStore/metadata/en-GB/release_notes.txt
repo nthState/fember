@@ -1,0 +1,9 @@
+Fember has been rebuilt from the ground up.
+
+• A new look, with a new elephant to keep you company
+• Two ways to see the number: one by one, or all at once
+• Two ways to play: climb one digit at a time, or practise a fixed length from 1 to 20 digits and chase your best streak
+• Adjustable speed, from a quick flash to two seconds per digit
+• When you slip, see the number beside what you typed
+• A short introduction on first launch, and "How to play" any time from the start screen
+• Works on iPhone and iPad

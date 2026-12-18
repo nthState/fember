@@ -1,0 +1,23 @@
+Fember is a small, calm memory trainer for numbers.
+
+You're shown some digits. They disappear. Then you type back what you saw. Get it right and the next number is one digit longer. How long a number can you hold on to?
+
+TWO WAYS TO SEE THE NUMBER
+• One by one: the digits appear in turn, like a phone number read aloud.
+• All at once: the whole number flashes up, then vanishes.
+
+TWO WAYS TO PLAY
+• Climb: start small and add a digit each time you get it right. You get two attempts at every length, and your score is the longest number you remembered.
+• Fixed length: pick any length from 1 to 20 digits and practise it for as long as you like. Fember keeps a tally and tracks your best streak for each length.
+
+MADE FOR PRACTISING
+• Set the pace, from a quick flash to two seconds per digit.
+• When you slip, Fember shows the number beside what you typed, digit by digit, so you can see exactly where it went wrong.
+• Your best scores and streaks are kept on your device.
+• A custom number pad keeps your whole answer on screen as you type.
+• Works on iPhone and iPad.
+
+PRIVATE BY DESIGN
+There's no account, no advertising and no tracking. Fember doesn't collect any data, and everything stays on your device.
+
+Whether you're trying to remember a phone number, a locker code, or simply want to see how far your memory can stretch, Fember is a quiet place to practise.
