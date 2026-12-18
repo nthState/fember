@@ -55,7 +55,7 @@ final class TypefaceTests: XCTestCase {
     for face in Typeface.Face.allCases {
       let font = try XCTUnwrap(UIFont(name: face.rawValue, size: reference))
       for character in "0123456789•" {
-        let width = String(character).size(withAttributes: [.font: font]).width
+        let width = (String(character) as NSString).size(withAttributes: [.font: font]).width
         XCTAssertLessThan(
           width / reference,
           DigitFont.cellWidth,
