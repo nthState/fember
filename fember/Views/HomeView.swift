@@ -74,10 +74,15 @@ struct HomeView: View {
         Section {
           LabeledContent(GameMode.sequence.title, value: bestText(bestSequence))
           LabeledContent(GameMode.flash.title, value: bestText(bestFlash))
+          if style == .fixedLength {
+            LabeledContent(streakLabel, value: bestText(bestStreak))
+          }
         } header: {
           Text("Your best")
         } footer: {
-          Text("Best scores come from climbing games.")
+          Text(
+            "Climbing games record the longest number you got right. Fixed-length games record your longest streak of right answers at that length."
+          )
         }
       }
       .navigationTitle("Fember")
@@ -117,6 +122,17 @@ struct HomeView: View {
 
   private var fixedLabel: String {
     fixedLength == 1 ? "1 digit every round" : "\(fixedLength) digits every round"
+  }
+
+  /// The saved best streak for the length and mode currently selected.
+  /// Read fresh each time the view updates, which includes returning from a game.
+  private var bestStreak: Int {
+    ScoreStore().bestStreak(for: mode, length: fixedLength)
+  }
+
+  private var streakLabel: String {
+    let digits = fixedLength == 1 ? "1 digit" : "\(fixedLength) digits"
+    return "Streak at \(digits), \(mode.title.lowercased())"
   }
 
   private var paceFooter: String {

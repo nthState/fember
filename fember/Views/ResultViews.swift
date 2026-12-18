@@ -20,6 +20,12 @@ struct FeedbackView: View {
       Text(feedback.isCorrect ? "Well done!" : "Not quite")
         .font(.title.bold())
 
+      if let note = streakNote {
+        Text(note.text)
+          .font(.headline)
+          .foregroundStyle(note.isNewBest ? Color.orange : Color.secondary)
+      }
+
       if !feedback.isCorrect {
         VStack(spacing: 12) {
           labelledRow(
@@ -58,6 +64,18 @@ struct FeedbackView: View {
         .font(.caption)
         .foregroundStyle(.secondary)
       DigitRow(items: items)
+    }
+  }
+
+  /// The streak line for fixed-length games, if there is something to say.
+  private var streakNote: (text: String, isNewBest: Bool)? {
+    guard let streak = feedback.streak else { return nil }
+    switch streak {
+    case .extended(let length, let isNewBest):
+      let text = isNewBest ? "Streak of \(length): a new best!" : "Streak of \(length)"
+      return (text, isNewBest)
+    case .ended(let length):
+      return ("Streak of \(length) ended", false)
     }
   }
 

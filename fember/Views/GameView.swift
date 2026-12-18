@@ -53,9 +53,11 @@ struct GameView: View {
       VStack(spacing: 2) {
         Text(digitsLabel(session.length))
           .font(.headline)
-        Text(statusDetail)
-          .font(.caption)
-          .foregroundStyle(.secondary)
+        ForEach(statusLines.indices, id: \.self) { index in
+          Text(statusLines[index])
+            .font(.caption)
+            .foregroundStyle(.secondary)
+        }
       }
       .opacity(showsStatus ? 1 : 0)
 
@@ -113,16 +115,17 @@ struct GameView: View {
     }
   }
 
-  /// Climbing games count attempts at a length. Fixed-length games keep a running tally instead.
-  private var statusDetail: String {
+  /// Climbing games count attempts at a length. Fixed-length games show the streak and a running tally.
+  private var statusLines: [String] {
     switch session.settings.style {
     case .climbing:
-      return "Attempt \(session.attempt) of \(session.attemptsPerLength)"
+      return ["Attempt \(session.attempt) of \(session.attemptsPerLength)"]
     case .fixedLength:
-      if session.roundsPlayed == 0 {
-        return "Practice"
-      }
-      return "\(session.correctCount) of \(session.roundsPlayed) correct"
+      let best = session.bestStreak == 0 ? "–" : "\(session.bestStreak)"
+      return [
+        "Streak \(session.currentStreak) · Best \(best)",
+        "\(session.correctCount) of \(session.roundsPlayed) correct",
+      ]
     }
   }
 

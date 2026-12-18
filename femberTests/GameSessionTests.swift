@@ -141,6 +141,7 @@ final class GameSessionTests: XCTestCase {
     }
     XCTAssertEqual(feedback.verdict, .correct)
     XCTAssertTrue(feedback.isCorrect)
+    XCTAssertNil(feedback.streak, "Climbing games don't keep streaks")
 
     // The next round starts without any tap.
     await waitUntil { session.phase == .answering }
@@ -271,6 +272,63 @@ final class GameSessionTests: XCTestCase {
 
     // Fixed-length games don't produce a best score.
     XCTAssertEqual(ScoreStore(defaults: defaults).best(for: .sequence), 0)
+  }
+
+  func testFixedLengthTracksAndSavesTheBestStreak() async {
+    typealias Change = GameSession.Feedback.StreakChange
+
+    let defaults = freshDefaults()
+    let session = makeSession(
+      style: .fixedLength,
+      startingLength: 3,
+      sequences: [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+      defaults: defaults
+    )
+    session.start()
+
+    // First right answer: a streak of 1, which isn't called a "new best".
+    await waitUntil { session.phase == .answering }
+    enter([1, 2, 3], into: session)
+    guard case .feedback(let first) = session.phase else {
+      return XCTFail("Expected feedback but the phase is \(session.phase)")
+    }
+    XCTAssertEqual(first.streak, Change.extended(to: 1, isNewBest: false))
+
+    // Second in a row beats the saved best.
+    await waitUntil { session.phase == .answering }
+    enter([4, 5, 6], into: session)
+    guard case .feedback(let second) = session.phase else {
+      return XCTFail("Expected feedback but the phase is \(session.phase)")
+    }
+    XCTAssertEqual(second.streak, Change.extended(to: 2, isNewBest: true))
+    XCTAssertEqual(session.currentStreak, 2)
+    XCTAssertEqual(session.bestStreak, 2)
+
+    // A miss ends the streak but the best stays.
+    await waitUntil { session.phase == .answering }
+    enter([0, 0, 0], into: session)
+    guard case .feedback(let third) = session.phase else {
+      return XCTFail("Expected feedback but the phase is \(session.phase)")
+    }
+    XCTAssertEqual(third.streak, Change.ended(at: 2))
+    XCTAssertEqual(session.currentStreak, 0)
+    XCTAssertEqual(session.bestStreak, 2)
+
+    // It was saved as it happened, so leaving now loses nothing.
+    session.stop()
+    XCTAssertEqual(ScoreStore(defaults: defaults).bestStreak(for: .sequence, length: 3), 2)
+  }
+
+  func testAMissWithNoStreakSaysNothingAboutStreaks() async {
+    let session = makeSession(style: .fixedLength, sequences: [[1, 2]])
+    session.start()
+    await waitUntil { session.phase == .answering }
+
+    enter([9, 9], into: session)
+    guard case .feedback(let feedback) = session.phase else {
+      return XCTFail("Expected feedback but the phase is \(session.phase)")
+    }
+    XCTAssertNil(feedback.streak)
   }
 
   func testFixedLengthNeverEndsHoweverManyAreMissed() async {

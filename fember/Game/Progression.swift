@@ -39,6 +39,12 @@ struct Progression: Equatable, Sendable {
   /// How many of those answers were right.
   private(set) var correctCount = 0
 
+  /// Answers right in a row, ending at the latest one. A wrong answer resets it to 0.
+  private(set) var currentStreak = 0
+
+  /// The longest run of right answers so far in this game.
+  private(set) var longestStreak = 0
+
   /// Failed attempts at the current length.
   private(set) var failures = 0
 
@@ -66,6 +72,10 @@ struct Progression: Equatable, Sendable {
     roundsPlayed += 1
     if correct {
       correctCount += 1
+      currentStreak += 1
+      longestStreak = max(longestStreak, currentStreak)
+    } else {
+      currentStreak = 0
     }
 
     if style == .fixedLength {

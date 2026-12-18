@@ -99,6 +99,20 @@ final class ProgressionTests: XCTestCase {
     XCTAssertEqual(progression.length, Progression.maximumLength)
   }
 
+  func testStreakCountsAnswersRightInARow() {
+    var progression = Progression(startingLength: 3, style: .fixedLength)
+    progression.record(correct: true)
+    progression.record(correct: true)
+    XCTAssertEqual(progression.currentStreak, 2)
+
+    progression.record(correct: false)
+    XCTAssertEqual(progression.currentStreak, 0)
+
+    progression.record(correct: true)
+    XCTAssertEqual(progression.currentStreak, 1)
+    XCTAssertEqual(progression.longestStreak, 2)
+  }
+
   func testClimbingAlsoKeepsATally() {
     var progression = Progression(startingLength: 2)
     progression.record(correct: true)

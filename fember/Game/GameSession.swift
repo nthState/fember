@@ -46,10 +46,21 @@ final class GameSession {
       case finished(wasCorrect: Bool)
     }
 
+    /// What happened to the player's streak of right answers. Only fixed-length play keeps streaks.
+    enum StreakChange: Equatable {
+      /// The streak grew to this length. `isNewBest` is true when it beat the saved best (and is at least 2).
+      case extended(to: Int, isNewBest: Bool)
+      /// A wrong answer ended a streak of this length.
+      case ended(at: Int)
+    }
+
     let verdict: Verdict
     let target: String
     let answer: String
     let comparison: [DigitSequence.Comparison]
+
+    /// `nil` in climbing games, and when a wrong answer ended no streak.
+    let streak: StreakChange?
 
     var isCorrect: Bool {
       switch verdict {
@@ -102,6 +113,13 @@ final class GameSession {
   /// How many of those were right.
   var correctCount: Int { progression.correctCount }
 
+  /// Right answers in a row, ending at the latest one.
+  var currentStreak: Int { progression.currentStreak }
+
+  /// The best saved streak at this length in this mode, kept up to date as streaks beat it.
+  /// Only fixed-length play uses it.
+  private(set) var bestStreak = 0
+
   // MARK: Dependencies
 
   @ObservationIgnored private let scores: ScoreStore
@@ -131,7 +149,9 @@ final class GameSession {
     self.scores = scores
     self.makeSequence = makeSequence
     self.pause = pause
-    self.progression = settings.makeProgression()
+    let progression = settings.makeProgression()
+    self.progression = progression
+    self.bestStreak = scores.bestStreak(for: settings.mode, length: progression.length)
   }
 
   // MARK: Controls
@@ -239,7 +259,9 @@ final class GameSession {
   private func submit() {
     let isCorrect = target.matches(answer)
     let comparison = target.compare(with: answer)
+    let streakBefore = progression.currentStreak
     let outcome = progression.record(correct: isCorrect)
+    let streakChange = trackStreak(isCorrect: isCorrect, previousStreak: streakBefore)
 
     // Save the score as soon as the game ends, not when the player taps "See result",
     // so closing the game from the last feedback screen doesn't lose it.
@@ -264,12 +286,37 @@ final class GameSession {
     }
 
     phase = .feedback(
-      Feedback(verdict: verdict, target: target.text, answer: answer, comparison: comparison)
+      Feedback(
+        verdict: verdict,
+        target: target.text,
+        answer: answer,
+        comparison: comparison,
+        streak: streakChange
+      )
     )
 
     if case .correct = verdict {
       scheduleAutoAdvance()
     }
+  }
+
+  /// Updates and saves the best streak. Only fixed-length play keeps streaks.
+  ///
+  /// The best is saved as soon as a streak beats it, not when the game ends, because a
+  /// fixed-length game only ends when the player walks away.
+  private func trackStreak(isCorrect: Bool, previousStreak: Int) -> Feedback.StreakChange? {
+    guard settings.style == .fixedLength else { return nil }
+
+    guard isCorrect else {
+      return previousStreak > 0 ? .ended(at: previousStreak) : nil
+    }
+
+    let streak = progression.currentStreak
+    let beatBest = scores.recordStreak(streak, for: settings.mode, length: target.count)
+    bestStreak = max(bestStreak, streak)
+
+    // A first right answer beating "no streak yet" isn't worth a fanfare.
+    return .extended(to: streak, isNewBest: beatBest && streak >= 2)
   }
 
   private func scheduleAutoAdvance() {

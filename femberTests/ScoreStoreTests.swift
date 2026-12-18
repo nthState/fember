@@ -33,6 +33,26 @@ final class ScoreStoreTests: XCTestCase {
     XCTAssertEqual(store.best(for: .sequence), 6)
   }
 
+  func testStreaksAreKeptPerModeAndLength() {
+    let store = makeStore()
+    XCTAssertEqual(store.bestStreak(for: .sequence, length: 6), 0)
+
+    XCTAssertTrue(store.recordStreak(4, for: .sequence, length: 6))
+    XCTAssertFalse(store.recordStreak(4, for: .sequence, length: 6))
+    XCTAssertFalse(store.recordStreak(2, for: .sequence, length: 6))
+    XCTAssertEqual(store.bestStreak(for: .sequence, length: 6), 4)
+
+    // Other lengths and modes are untouched.
+    XCTAssertEqual(store.bestStreak(for: .sequence, length: 7), 0)
+    XCTAssertEqual(store.bestStreak(for: .flash, length: 6), 0)
+  }
+
+  func testStreaksDoNotAffectTheClimbingBest() {
+    let store = makeStore()
+    store.recordStreak(5, for: .sequence, length: 3)
+    XCTAssertEqual(store.best(for: .sequence), 0)
+  }
+
   func testModesKeepSeparateScores() {
     let store = makeStore()
     store.record(span: 7, for: .flash)

@@ -24,7 +24,7 @@ How the digits are shown:
 Whether the numbers keep getting longer. Either choice works with either mode.
 
 - **Climb**: get it right and the next round has one more digit. Get it wrong and you can try that length once more. Miss twice at the same length and the game ends. Your score is the longest number you got right, and your best is kept for each mode.
-- **Fixed length**: you pick how many digits, and every round has exactly that many. The game never ends and nothing gets longer. A running tally shows how many you've got right. Close the game when you've had enough.
+- **Fixed length**: you pick how many digits, and every round has exactly that many. The game never ends and nothing gets longer. A running tally shows how many you've got right, along with your current and best streak of right answers in a row. Close the game when you've had enough. Streaks are kept separately for each length and mode, since five in a row at three digits is a very different feat from five in a row at twelve.
 
 ### Settings
 
