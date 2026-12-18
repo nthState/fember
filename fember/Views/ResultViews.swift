@@ -18,12 +18,12 @@ struct FeedbackView: View {
         .foregroundStyle(feedback.isCorrect ? Theme.success : Theme.accent)
 
       Text(feedback.isCorrect ? "Well done!" : "Not quite")
-        .font(.title.bold())
+        .font(Typeface.bold(28, relativeTo: .title))
 
       if let note = streakNote {
         if note.isNewBest {
           Text(note.text)
-            .font(.footnote.bold())
+            .font(Typeface.bold(13, relativeTo: .footnote))
             .foregroundStyle(Theme.night)
             .padding(.horizontal, 12)
             .padding(.vertical, 6)
@@ -128,7 +128,7 @@ struct SummaryView: View {
       }
 
       Text("\(summary.span)")
-        .font(.system(size: 96, weight: .bold, design: .rounded))
+        .font(Typeface.bold(96))
 
       Text(summary.span == 1 ? "digit remembered" : "digits remembered")
         .font(.title3)

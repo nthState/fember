@@ -11,6 +11,7 @@
 		2CE90CFE63C978F9E263AABA /* DigitSequenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F64185A7AF16A79BCEFCBB8 /* DigitSequenceTests.swift */; };
 		4E1D5F49D149E855790E9876 /* PlayStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A83834A44980FE0B7A481AA /* PlayStyle.swift */; };
 		57FFCF5888F4D34DC724CB22 /* GameSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3F8DA602AADDC0D1BAFA1BB /* GameSession.swift */; };
+		59197B7CDBC9930F21101292 /* Typography.swift in Sources */ = {isa = PBXBuildFile; fileRef = F407BC3066C7733B1DAFA647 /* Typography.swift */; };
 		6111AD7FA75F6273CBC4FF88 /* FemberApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E6D367B3807D077C304BD49 /* FemberApp.swift */; };
 		678F7ADB23AEB9220032CA72 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 678F7ADA23AEB9220032CA72 /* Assets.xcassets */; };
 		678F7ADE23AEB9220032CA72 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 678F7ADD23AEB9220032CA72 /* Preview Assets.xcassets */; };
@@ -21,6 +22,7 @@
 		744CE1250F7043A7B6E1FDF2 /* ScoreStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15C23E18F3A5A6B06E4A80B9 /* ScoreStoreTests.swift */; };
 		86F59CA956C44338B462B499 /* KeypadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFCA91CDAF232411051A072C /* KeypadView.swift */; };
 		8D29601B853492E22A833F5E /* GameSessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1FDFE33001D9F9EF8D4F21C /* GameSessionTests.swift */; };
+		9C27F7F137AA7CCD3ABD6A95 /* SpaceGrotesk-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F88103AC32090E2F22CB3CED /* SpaceGrotesk-Bold.ttf */; };
 		A067136B966764CEBA861C32 /* ButtonStyles.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE6F6C9C9C4F2603C5077D81 /* ButtonStyles.swift */; };
 		B13978CE2F4173CA548E6758 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5BF7C10531861D0FE862666 /* Theme.swift */; };
 		C10BA9DC0CF69DDCE8DDBE2C /* ResultViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E4606F72EB07983F4BEDC80 /* ResultViews.swift */; };
@@ -29,6 +31,7 @@
 		D08B7FC8772E588A63ED23A0 /* ElephantMark.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9342C88FCD761AD237FBDE9 /* ElephantMark.swift */; };
 		D1F76921A13BD6B5B4572920 /* GameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E469758228C8CA28CA7D2A0B /* GameView.swift */; };
 		DD9EB846491AD4361E0BF7E9 /* ScoreStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7E47014445E8C1FAB1CBDFC /* ScoreStore.swift */; };
+		EC77D4858B83E9C6161E2A6E /* SpaceGrotesk-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FCC52ADD4E5D151AA508CEC3 /* SpaceGrotesk-SemiBold.ttf */; };
 		F3365DE6762DED20FC4B82FF /* DigitViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 162A167D45F3B65114F16024 /* DigitViews.swift */; };
 /* End PBXBuildFile section */
 
@@ -79,6 +82,10 @@
 		E469758228C8CA28CA7D2A0B /* GameView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GameView.swift; sourceTree = "<group>"; };
 		E7E47014445E8C1FAB1CBDFC /* ScoreStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ScoreStore.swift; sourceTree = "<group>"; };
 		F1FDFE33001D9F9EF8D4F21C /* GameSessionTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GameSessionTests.swift; sourceTree = "<group>"; };
+		F407BC3066C7733B1DAFA647 /* Typography.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Typography.swift; sourceTree = "<group>"; };
+		F585734FA70810E6103801D6 /* OFL.txt */ = {isa = PBXFileReference; includeInIndex = 1; path = OFL.txt; sourceTree = "<group>"; };
+		F88103AC32090E2F22CB3CED /* SpaceGrotesk-Bold.ttf */ = {isa = PBXFileReference; includeInIndex = 1; path = "SpaceGrotesk-Bold.ttf"; sourceTree = "<group>"; };
+		FCC52ADD4E5D151AA508CEC3 /* SpaceGrotesk-SemiBold.ttf */ = {isa = PBXFileReference; includeInIndex = 1; path = "SpaceGrotesk-SemiBold.ttf"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -112,6 +119,8 @@
 				D5BF7C10531861D0FE862666 /* Theme.swift */,
 				BE6F6C9C9C4F2603C5077D81 /* ButtonStyles.swift */,
 				A9342C88FCD761AD237FBDE9 /* ElephantMark.swift */,
+				F407BC3066C7733B1DAFA647 /* Typography.swift */,
+				D133401046167BA8243A99BF /* Fonts */,
 			);
 			name = Brand;
 			path = Brand;
@@ -191,6 +200,17 @@
 			);
 			name = Views;
 			path = Views;
+			sourceTree = "<group>";
+		};
+		D133401046167BA8243A99BF /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				FCC52ADD4E5D151AA508CEC3 /* SpaceGrotesk-SemiBold.ttf */,
+				F88103AC32090E2F22CB3CED /* SpaceGrotesk-Bold.ttf */,
+				F585734FA70810E6103801D6 /* OFL.txt */,
+			);
+			name = Fonts;
+			path = Fonts;
 			sourceTree = "<group>";
 		};
 		DE6759C2D3F942B2850EB7B6 /* Game */ = {
@@ -314,6 +334,8 @@
 			files = (
 				678F7ADE23AEB9220032CA72 /* Preview Assets.xcassets in Resources */,
 				678F7ADB23AEB9220032CA72 /* Assets.xcassets in Resources */,
+				EC77D4858B83E9C6161E2A6E /* SpaceGrotesk-SemiBold.ttf in Resources */,
+				9C27F7F137AA7CCD3ABD6A95 /* SpaceGrotesk-Bold.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -354,6 +376,7 @@
 				B13978CE2F4173CA548E6758 /* Theme.swift in Sources */,
 				A067136B966764CEBA861C32 /* ButtonStyles.swift in Sources */,
 				D08B7FC8772E588A63ED23A0 /* ElephantMark.swift in Sources */,
+				59197B7CDBC9930F21101292 /* Typography.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

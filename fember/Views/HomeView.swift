@@ -20,8 +20,7 @@ private struct BrandHeader: View {
         .frame(width: 150, height: 150)
         .overlay(alignment: .topTrailing) {
           Text("748")
-            .font(.system(.footnote, design: .rounded, weight: .bold))
-            .monospacedDigit()
+            .font(Typeface.bold(13, relativeTo: .footnote))
             .tracking(1)
             .foregroundStyle(Theme.night)
             .padding(.horizontal, 12)
@@ -30,8 +29,8 @@ private struct BrandHeader: View {
         }
 
       Text("fember")
-        .font(.system(size: 46, weight: .semibold))
-        .tracking(-1)
+        .font(Typeface.semibold(46))
+        .tracking(-1.4)
         .foregroundStyle(Theme.text)
         .accessibilityAddTraits(.isHeader)
 

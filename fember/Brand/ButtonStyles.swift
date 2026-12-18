@@ -10,7 +10,7 @@ struct PrimaryButtonStyle: ButtonStyle {
 
   func makeBody(configuration: Configuration) -> some View {
     configuration.label
-      .font(.title3.weight(.semibold))
+      .font(Typeface.semibold(20, relativeTo: .title3))
       .foregroundStyle(Theme.night)
       .frame(maxWidth: .infinity, minHeight: 54)
       .background(Theme.accent, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
@@ -23,7 +23,7 @@ struct SecondaryButtonStyle: ButtonStyle {
 
   func makeBody(configuration: Configuration) -> some View {
     configuration.label
-      .font(.title3.weight(.semibold))
+      .font(Typeface.semibold(20, relativeTo: .title3))
       .foregroundStyle(Theme.text)
       .frame(maxWidth: .infinity, minHeight: 54)
       .background(Theme.surface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))

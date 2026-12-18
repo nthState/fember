@@ -46,6 +46,8 @@ Fember is a small elephant, because elephants never forget. The colour scheme is
 | Amber  | `#FFB547` | Buttons, highlights, near misses               |
 | Teal   | `#4FD1C5` | Right answers                                  |
 
+The typeface is [Space Grotesk](https://github.com/floriankarsten/space-grotesk) (SemiBold and Bold), used for the name, the digits, headlines and buttons. Settings and explanatory text stay in the system font. Its digits aren't all the same width, so each digit sits in a fixed-width cell, which keeps rows of digits evenly spaced. The font files live in `Brand/Fonts/` with their licence (SIL Open Font License 1.1).
+
 The elephant is drawn in code (`Brand/ElephantMark.swift`), and the app icon is the same drawing. Wrong digits are shown in amber rather than red: a slip is a near miss, not a failure.
 
 ## Building
@@ -75,6 +77,8 @@ fember/
     Theme.swift            The Dusk colours
     ButtonStyles.swift     Primary, secondary and keypad buttons
     ElephantMark.swift     The elephant, drawn with Canvas
+    Typography.swift       Space Grotesk, as SwiftUI fonts
+    Fonts/                 Space Grotesk SemiBold and Bold, and the OFL licence
   Views/                   SwiftUI screens and components
   Assets.xcassets/         App icon, accent colour and launch colour
 femberTests/               Unit tests for the game logic and the async session

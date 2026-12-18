@@ -47,7 +47,7 @@ struct KeypadView: View {
       onDigit(digit)
     } label: {
       Text("\(digit)")
-        .font(.title.weight(.semibold))
+        .font(Typeface.semibold(28, relativeTo: .title))
     }
     .buttonStyle(KeyButtonStyle())
   }
