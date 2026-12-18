@@ -81,7 +81,7 @@ fember/
     Fonts/                 Space Grotesk SemiBold and Bold, and the OFL licence
   Views/                   SwiftUI screens and components
   Assets.xcassets/         App icon, accent colour and launch colour
-femberTests/               Unit tests for the game logic and the async session
+femberTests/               Unit tests for the game logic, the async session and the bundled fonts
 ```
 
 The game logic has no UI dependencies. `GameSession` takes its timing and its source of digits as parameters, so the tests run instantly and deterministically without real timers.

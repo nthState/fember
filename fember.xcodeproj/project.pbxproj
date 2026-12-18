@@ -16,6 +16,7 @@
 		678F7ADB23AEB9220032CA72 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 678F7ADA23AEB9220032CA72 /* Assets.xcassets */; };
 		678F7ADE23AEB9220032CA72 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 678F7ADD23AEB9220032CA72 /* Preview Assets.xcassets */; };
 		678F7AF723AEB9220032CA72 /* femberUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 678F7AF623AEB9220032CA72 /* femberUITests.swift */; };
+		69075001E807BE943C5DB6CC /* TypefaceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8BDA17CF02E22BE5AE2E1C8 /* TypefaceTests.swift */; };
 		6D97AC164C0519FBEDE7C4C5 /* GameSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 641D53BB51E21773732A1477 /* GameSettings.swift */; };
 		708DEADE7B532F5FB8A9C7B2 /* DigitSequence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 097E6E862705FFD50BD167FF /* DigitSequence.swift */; };
 		727DE4E9F9F8A26099129C5C /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96145804C4F9C1C5FC0AFF5E /* HomeView.swift */; };
@@ -85,6 +86,7 @@
 		F407BC3066C7733B1DAFA647 /* Typography.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Typography.swift; sourceTree = "<group>"; };
 		F585734FA70810E6103801D6 /* OFL.txt */ = {isa = PBXFileReference; includeInIndex = 1; path = OFL.txt; sourceTree = "<group>"; };
 		F88103AC32090E2F22CB3CED /* SpaceGrotesk-Bold.ttf */ = {isa = PBXFileReference; includeInIndex = 1; path = "SpaceGrotesk-Bold.ttf"; sourceTree = "<group>"; };
+		F8BDA17CF02E22BE5AE2E1C8 /* TypefaceTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TypefaceTests.swift; sourceTree = "<group>"; };
 		FCC52ADD4E5D151AA508CEC3 /* SpaceGrotesk-SemiBold.ttf */ = {isa = PBXFileReference; includeInIndex = 1; path = "SpaceGrotesk-SemiBold.ttf"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -176,6 +178,7 @@
 				F1FDFE33001D9F9EF8D4F21C /* GameSessionTests.swift */,
 				03E57F0A0E5BC245844FA092 /* ProgressionTests.swift */,
 				15C23E18F3A5A6B06E4A80B9 /* ScoreStoreTests.swift */,
+				F8BDA17CF02E22BE5AE2E1C8 /* TypefaceTests.swift */,
 			);
 			path = femberTests;
 			sourceTree = "<group>";
@@ -388,6 +391,7 @@
 				8D29601B853492E22A833F5E /* GameSessionTests.swift in Sources */,
 				04A5148D4DB8FAC367ABC7F3 /* ProgressionTests.swift in Sources */,
 				744CE1250F7043A7B6E1FDF2 /* ScoreStoreTests.swift in Sources */,
+				69075001E807BE943C5DB6CC /* TypefaceTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
