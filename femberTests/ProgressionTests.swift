@@ -71,6 +71,42 @@ final class ProgressionTests: XCTestCase {
     XCTAssertEqual(progression, before)
   }
 
+  // MARK: Fixed length
+
+  func testFixedLengthNeverAdvancesOrEnds() {
+    var progression = Progression(startingLength: 5, style: .fixedLength)
+    XCTAssertEqual(progression.record(correct: true), .repeated)
+    for _ in 0..<5 {
+      XCTAssertEqual(progression.record(correct: false), .repeated)
+    }
+    XCTAssertEqual(progression.length, 5)
+    XCTAssertFalse(progression.isFinished)
+  }
+
+  func testFixedLengthKeepsATally() {
+    var progression = Progression(startingLength: 4, style: .fixedLength)
+    progression.record(correct: true)
+    progression.record(correct: false)
+    progression.record(correct: true)
+    XCTAssertEqual(progression.roundsPlayed, 3)
+    XCTAssertEqual(progression.correctCount, 2)
+  }
+
+  func testFixedLengthAtTheMaximumDoesNotEnd() {
+    var progression = Progression(startingLength: Progression.maximumLength, style: .fixedLength)
+    XCTAssertEqual(progression.record(correct: true), .repeated)
+    XCTAssertFalse(progression.isFinished)
+    XCTAssertEqual(progression.length, Progression.maximumLength)
+  }
+
+  func testClimbingAlsoKeepsATally() {
+    var progression = Progression(startingLength: 2)
+    progression.record(correct: true)
+    progression.record(correct: false)
+    XCTAssertEqual(progression.roundsPlayed, 2)
+    XCTAssertEqual(progression.correctCount, 1)
+  }
+
   func testASingleAttemptPerLengthEndsOnTheFirstMiss() {
     var progression = Progression(startingLength: 2, attemptsPerLength: 1)
     XCTAssertEqual(progression.record(correct: false), .finished(span: 0))

@@ -34,6 +34,7 @@ final class GameSessionTests: XCTestCase {
   /// A session that uses the given sequences in order and never really sleeps.
   private func makeSession(
     mode: GameMode = .sequence,
+    style: PlayStyle = .climbing,
     startingLength: Int = 2,
     sequences: [[Int]],
     defaults: UserDefaults? = nil,
@@ -41,7 +42,12 @@ final class GameSessionTests: XCTestCase {
   ) -> GameSession {
     var queue = sequences.map { DigitSequence(digits: $0) }
     let session = GameSession(
-      settings: GameSettings(mode: mode, startingLength: startingLength, secondsPerDigit: 0.5),
+      settings: GameSettings(
+        mode: mode,
+        style: style,
+        startingLength: startingLength,
+        secondsPerDigit: 0.5
+      ),
       scores: ScoreStore(defaults: defaults ?? freshDefaults()),
       makeSequence: { _ in queue.removeFirst() },
       pause: { _ in
@@ -227,6 +233,66 @@ final class GameSessionTests: XCTestCase {
     session.stop()
 
     XCTAssertEqual(ScoreStore(defaults: defaults).best(for: .sequence), 2)
+  }
+
+  // MARK: Fixed length
+
+  func testFixedLengthKeepsTheSameLengthWhateverHappens() async {
+    let defaults = freshDefaults()
+    let session = makeSession(
+      style: .fixedLength,
+      startingLength: 3,
+      sequences: [[1, 2, 3], [4, 5, 6], [7, 8, 9]],
+      defaults: defaults
+    )
+    session.start()
+
+    // A correct answer moves on by itself, at the same length.
+    await waitUntil { session.phase == .answering }
+    enter([1, 2, 3], into: session)
+    await waitUntil { session.phase == .answering }
+    XCTAssertEqual(session.target.text, "456")
+    XCTAssertEqual(session.length, 3)
+
+    // A wrong answer waits for a tap, then carries on at the same length.
+    enter([0, 0, 0], into: session)
+    guard case .feedback(let feedback) = session.phase else {
+      return XCTFail("Expected feedback but the phase is \(session.phase)")
+    }
+    XCTAssertEqual(feedback.verdict, .missed)
+    XCTAssertFalse(feedback.isCorrect)
+
+    session.continueAfterFeedback()
+    await waitUntil { session.phase == .answering }
+    XCTAssertEqual(session.target.text, "789")
+    XCTAssertEqual(session.length, 3)
+    XCTAssertEqual(session.roundsPlayed, 2)
+    XCTAssertEqual(session.correctCount, 1)
+
+    // Fixed-length games don't produce a best score.
+    XCTAssertEqual(ScoreStore(defaults: defaults).best(for: .sequence), 0)
+  }
+
+  func testFixedLengthNeverEndsHoweverManyAreMissed() async {
+    let session = makeSession(
+      style: .fixedLength,
+      sequences: Array(repeating: [1, 2], count: 5)
+    )
+    session.start()
+
+    for _ in 0..<4 {
+      await waitUntil { session.phase == .answering }
+      enter([9, 9], into: session)
+      guard case .feedback(let feedback) = session.phase else {
+        return XCTFail("Expected feedback but the phase is \(session.phase)")
+      }
+      XCTAssertEqual(feedback.verdict, .missed)
+      session.continueAfterFeedback()
+    }
+
+    await waitUntil { session.phase == .answering }
+    XCTAssertEqual(session.roundsPlayed, 4)
+    XCTAssertEqual(session.length, 2)
   }
 
   func testRestartBeginsAgainFromTheStartingLength() async {

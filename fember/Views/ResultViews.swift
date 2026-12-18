@@ -63,7 +63,7 @@ struct FeedbackView: View {
 
   private var detail: String? {
     switch feedback.verdict {
-    case .correct:
+    case .correct, .missed:
       return nil
     case .incorrect(let attemptsLeft):
       return attemptsLeft == 1 ? "One more try at this length." : "\(attemptsLeft) tries left at this length."
@@ -76,6 +76,7 @@ struct FeedbackView: View {
     switch feedback.verdict {
     case .correct: return nil  // moves on by itself
     case .incorrect: return "Try again"
+    case .missed: return "Next"
     case .finished: return "See result"
     }
   }

@@ -53,7 +53,7 @@ struct GameView: View {
       VStack(spacing: 2) {
         Text(digitsLabel(session.length))
           .font(.headline)
-        Text("Attempt \(session.attempt) of \(session.attemptsPerLength)")
+        Text(statusDetail)
           .font(.caption)
           .foregroundStyle(.secondary)
       }
@@ -110,6 +110,19 @@ struct GameView: View {
     switch session.phase {
     case .gettingReady, .presenting, .answering: return true
     case .idle, .feedback, .finished: return false
+    }
+  }
+
+  /// Climbing games count attempts at a length. Fixed-length games keep a running tally instead.
+  private var statusDetail: String {
+    switch session.settings.style {
+    case .climbing:
+      return "Attempt \(session.attempt) of \(session.attemptsPerLength)"
+    case .fixedLength:
+      if session.roundsPlayed == 0 {
+        return "Practice"
+      }
+      return "\(session.correctCount) of \(session.roundsPlayed) correct"
     }
   }
 

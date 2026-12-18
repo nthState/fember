@@ -10,7 +10,9 @@ struct GameSettings: Equatable, Sendable {
 
   var mode: GameMode = .sequence
 
-  /// How many digits the first round has.
+  var style: PlayStyle = .climbing
+
+  /// How many digits the first round has. With `.fixedLength` it is the length of every round.
   var startingLength: Int = 2
 
   /// How long each digit is on screen, in seconds.
@@ -22,6 +24,11 @@ struct GameSettings: Equatable, Sendable {
 
   /// Tries allowed at each length before the game ends.
   var attemptsPerLength: Int = 2
+
+  /// The rules for a new game with these settings.
+  func makeProgression() -> Progression {
+    Progression(startingLength: startingLength, attemptsPerLength: attemptsPerLength, style: style)
+  }
 
   /// The blank pause between digits in `.sequence` mode, so repeated digits are distinguishable.
   var gapDuration: Duration { .milliseconds(250) }

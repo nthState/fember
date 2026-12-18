@@ -8,21 +8,30 @@ It began as a way to practise remembering a 2FA code between an iPhone and a Mac
 
 1. You see a number, and it vanishes.
 2. You type it back on the on-screen keypad. The answer is checked as soon as you've typed every digit.
-3. Get it right and the next round has one more digit. Get it wrong and you can try that length once more. Miss twice at the same length and the game ends.
-4. Your score is the longest number you got right. Your best score is kept for each mode.
+3. What happens next depends on the rounds you picked (see below).
 
 Leading zeros count, so `00000001` is not `1`. Digits can repeat.
 
 ### Modes
 
+How the digits are shown:
+
 - **One by one**: digits appear in turn, each replacing the last, with a short blank between them so repeated digits are distinguishable.
 - **All at once**: the whole number appears together, then vanishes.
+
+### Rounds
+
+Whether the numbers keep getting longer. Either choice works with either mode.
+
+- **Climb**: get it right and the next round has one more digit. Get it wrong and you can try that length once more. Miss twice at the same length and the game ends. Your score is the longest number you got right, and your best is kept for each mode.
+- **Fixed length**: you pick how many digits, and every round has exactly that many. The game never ends and nothing gets longer. A running tally shows how many you've got right. Close the game when you've had enough.
 
 ### Settings
 
 - **Mode**: one by one, or all at once.
+- **Rounds**: climb, or fixed length.
+- **Digits**: for climbing, how many digits the first round has (default 2). For fixed length, how many digits every round has (default 6, up to 20).
 - **Time per digit**: how long each digit is shown. In "all at once" mode the number stays up for this long for every digit it has, so both modes give you the same viewing time.
-- **Starting length**: how many digits the first round has (default 2).
 
 ## Building
 
@@ -45,6 +54,7 @@ fember/
     GameSession.swift      Runs a game with async/await; one cancellable Task per round
     GameSettings.swift     What the player can configure
     GameMode.swift         One by one, or all at once
+    PlayStyle.swift        Climb, or fixed length
     ScoreStore.swift       Best scores, kept in UserDefaults
   Views/                   SwiftUI screens and components
 femberTests/               Unit tests for the game logic and the async session

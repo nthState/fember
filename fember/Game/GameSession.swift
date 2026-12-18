@@ -40,6 +40,8 @@ final class GameSession {
       case correct
       /// Wrong, but the player may try this length again.
       case incorrect(attemptsLeft: Int)
+      /// Wrong in fixed-length play. There is no limit, so the next round is a new number of the same length.
+      case missed
       /// The last answer of the game, right or wrong.
       case finished(wasCorrect: Bool)
     }
@@ -52,7 +54,7 @@ final class GameSession {
     var isCorrect: Bool {
       switch verdict {
       case .correct: return true
-      case .incorrect: return false
+      case .incorrect, .missed: return false
       case .finished(let wasCorrect): return wasCorrect
       }
     }
@@ -94,6 +96,12 @@ final class GameSession {
 
   var attemptsPerLength: Int { progression.attemptsPerLength }
 
+  /// How many answers have been given so far.
+  var roundsPlayed: Int { progression.roundsPlayed }
+
+  /// How many of those were right.
+  var correctCount: Int { progression.correctCount }
+
   // MARK: Dependencies
 
   @ObservationIgnored private let scores: ScoreStore
@@ -123,10 +131,7 @@ final class GameSession {
     self.scores = scores
     self.makeSequence = makeSequence
     self.pause = pause
-    self.progression = Progression(
-      startingLength: settings.startingLength,
-      attemptsPerLength: settings.attemptsPerLength
-    )
+    self.progression = settings.makeProgression()
   }
 
   // MARK: Controls
@@ -141,10 +146,7 @@ final class GameSession {
   func restart() {
     task?.cancel()
     pendingSummary = nil
-    progression = Progression(
-      startingLength: settings.startingLength,
-      attemptsPerLength: settings.attemptsPerLength
-    )
+    progression = settings.makeProgression()
     startRound()
   }
 
@@ -255,6 +257,8 @@ final class GameSession {
       verdict = .correct
     case .retry(let attemptsLeft):
       verdict = .incorrect(attemptsLeft: attemptsLeft)
+    case .repeated:
+      verdict = isCorrect ? .correct : .missed
     case .finished:
       verdict = .finished(wasCorrect: isCorrect)
     }

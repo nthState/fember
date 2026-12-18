@@ -20,14 +20,24 @@ struct Progression: Equatable, Sendable {
     case advanced(toLength: Int)
     /// Wrong, but the player may try this length again.
     case retry(attemptsLeft: Int)
+    /// Fixed length only: the next round is the same length, whether this answer was right or wrong.
+    case repeated
     /// The game is over. `span` is the longest length answered correctly (0 if none).
     case finished(span: Int)
   }
 
   let attemptsPerLength: Int
 
+  let style: PlayStyle
+
   /// The length of the sequence for the current round.
   private(set) var length: Int
+
+  /// How many answers have been recorded.
+  private(set) var roundsPlayed = 0
+
+  /// How many of those answers were right.
+  private(set) var correctCount = 0
 
   /// Failed attempts at the current length.
   private(set) var failures = 0
@@ -37,9 +47,10 @@ struct Progression: Equatable, Sendable {
 
   private(set) var isFinished = false
 
-  init(startingLength: Int = 2, attemptsPerLength: Int = 2) {
+  init(startingLength: Int = 2, attemptsPerLength: Int = 2, style: PlayStyle = .climbing) {
     self.length = min(max(startingLength, 1), Self.maximumLength)
     self.attemptsPerLength = max(attemptsPerLength, 1)
+    self.style = style
   }
 
   /// The attempt number at the current length, starting from 1.
@@ -50,6 +61,19 @@ struct Progression: Equatable, Sendable {
   mutating func record(correct: Bool) -> Outcome {
     if isFinished {
       return .finished(span: longestCorrect)
+    }
+
+    roundsPlayed += 1
+    if correct {
+      correctCount += 1
+    }
+
+    if style == .fixedLength {
+      // The length never changes and there is no way to lose, so the game never finishes.
+      if correct {
+        longestCorrect = max(longestCorrect, length)
+      }
+      return .repeated
     }
 
     if correct {
