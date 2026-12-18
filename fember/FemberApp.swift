@@ -9,7 +9,7 @@ import SwiftUI
 struct FemberApp: App {
   var body: some Scene {
     WindowGroup {
-      HomeView()
+      RootView()
         .preferredColorScheme(.dark)
         .tint(Theme.accent)
     }

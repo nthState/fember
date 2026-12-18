@@ -30,7 +30,9 @@ struct GameView: View {
       .opacity(isAnswering ? 1 : 0.3)
       .disabled(!isAnswering)
     }
+    .frame(maxWidth: 560)  // keeps the keypad a sensible size on iPad
     .padding()
+    .frame(maxWidth: .infinity)
     .foregroundStyle(Theme.text)
     .background(Theme.ground.ignoresSafeArea())
     .onAppear { session.start() }

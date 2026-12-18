@@ -74,6 +74,25 @@ struct ElephantMark: View {
   }
 }
 
+/// The elephant with an amber thought bubble holding a number, as on the start screen.
+struct ElephantWithThought: View {
+
+  let number: String
+
+  var body: some View {
+    ElephantMark()
+      .overlay(alignment: .topTrailing) {
+        Text(number)
+          .font(Typeface.bold(13, relativeTo: .footnote))
+          .tracking(1)
+          .foregroundStyle(Theme.night)
+          .padding(.horizontal, 12)
+          .padding(.vertical, 5)
+          .background(Theme.accent, in: Capsule())
+      }
+  }
+}
+
 #Preview {
   ElephantMark()
     .frame(width: 200)

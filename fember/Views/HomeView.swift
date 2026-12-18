@@ -16,17 +16,8 @@ private struct BrandHeader: View {
 
   var body: some View {
     VStack(spacing: 6) {
-      ElephantMark()
+      ElephantWithThought(number: "748")
         .frame(width: 150, height: 150)
-        .overlay(alignment: .topTrailing) {
-          Text("748")
-            .font(Typeface.bold(13, relativeTo: .footnote))
-            .tracking(1)
-            .foregroundStyle(Theme.night)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 5)
-            .background(Theme.accent, in: Capsule())
-        }
 
       Text("fember")
         .font(Typeface.semibold(46))
@@ -56,6 +47,7 @@ struct HomeView: View {
   @AppStorage(ScoreStore.key(for: .flash)) private var bestFlash = 0
 
   @State private var launch: GameLaunch?
+  @State private var showingHelp = false
 
   var body: some View {
     Form {
@@ -125,14 +117,29 @@ struct HomeView: View {
         )
       }
       .listRowBackground(Theme.surface)
+
+      Section {
+        Button {
+          showingHelp = true
+        } label: {
+          Label("How to play", systemImage: "questionmark.circle")
+        }
+      }
+      .listRowBackground(Theme.surface)
     }
     .scrollContentBackground(.hidden)
-    .background(Theme.ground)
+    .frame(maxWidth: 640)  // a comfortable width on iPad
+    .frame(maxWidth: .infinity)
+    .background(Theme.ground.ignoresSafeArea())
     .safeAreaInset(edge: .bottom) {
       startButton
     }
     .fullScreenCover(item: $launch) { launch in
       GameView(settings: launch.settings)
+    }
+    .sheet(isPresented: $showingHelp) {
+      OnboardingView(finishTitle: "Done") { showingHelp = false }
+        .preferredColorScheme(.dark)
     }
   }
 
@@ -150,9 +157,11 @@ struct HomeView: View {
       Text("Start")
     }
     .buttonStyle(PrimaryButtonStyle())
+    .frame(maxWidth: 560)  // a comfortable width on iPad
     .padding(.horizontal)
     .padding(.top, 12)
     .padding(.bottom, 8)
+    .frame(maxWidth: .infinity)
     .background(Theme.ground)
   }
 

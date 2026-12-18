@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		04A5148D4DB8FAC367ABC7F3 /* ProgressionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03E57F0A0E5BC245844FA092 /* ProgressionTests.swift */; };
+		2BF2C6C0FCE390DCA0C44119 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B54D62F835F9BDA3914C2349 /* OnboardingView.swift */; };
 		2CE90CFE63C978F9E263AABA /* DigitSequenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F64185A7AF16A79BCEFCBB8 /* DigitSequenceTests.swift */; };
 		4E1D5F49D149E855790E9876 /* PlayStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A83834A44980FE0B7A481AA /* PlayStyle.swift */; };
 		57FFCF5888F4D34DC724CB22 /* GameSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3F8DA602AADDC0D1BAFA1BB /* GameSession.swift */; };
@@ -25,6 +26,7 @@
 		8D29601B853492E22A833F5E /* GameSessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1FDFE33001D9F9EF8D4F21C /* GameSessionTests.swift */; };
 		9C27F7F137AA7CCD3ABD6A95 /* SpaceGrotesk-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F88103AC32090E2F22CB3CED /* SpaceGrotesk-Bold.ttf */; };
 		A067136B966764CEBA861C32 /* ButtonStyles.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE6F6C9C9C4F2603C5077D81 /* ButtonStyles.swift */; };
+		AB5D755FC285EE0A03DF63CE /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A4D04B034AC1271310B4D3E /* RootView.swift */; };
 		B13978CE2F4173CA548E6758 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5BF7C10531861D0FE862666 /* Theme.swift */; };
 		C10BA9DC0CF69DDCE8DDBE2C /* ResultViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E4606F72EB07983F4BEDC80 /* ResultViews.swift */; };
 		C47D4DB8CCA0FCF4017AAF7F /* Progression.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68D935F1102E066CD6CABD44 /* Progression.swift */; };
@@ -72,9 +74,11 @@
 		678F7AF623AEB9220032CA72 /* femberUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = femberUITests.swift; sourceTree = "<group>"; };
 		678F7AF823AEB9220032CA72 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		68D935F1102E066CD6CABD44 /* Progression.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Progression.swift; sourceTree = "<group>"; };
+		6A4D04B034AC1271310B4D3E /* RootView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		96145804C4F9C1C5FC0AFF5E /* HomeView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		9F64185A7AF16A79BCEFCBB8 /* DigitSequenceTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DigitSequenceTests.swift; sourceTree = "<group>"; };
 		A9342C88FCD761AD237FBDE9 /* ElephantMark.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ElephantMark.swift; sourceTree = "<group>"; };
+		B54D62F835F9BDA3914C2349 /* OnboardingView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		BE6F6C9C9C4F2603C5077D81 /* ButtonStyles.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ButtonStyles.swift; sourceTree = "<group>"; };
 		C3F8DA602AADDC0D1BAFA1BB /* GameSession.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GameSession.swift; sourceTree = "<group>"; };
 		CFCA91CDAF232411051A072C /* KeypadView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KeypadView.swift; sourceTree = "<group>"; };
@@ -200,6 +204,8 @@
 				96145804C4F9C1C5FC0AFF5E /* HomeView.swift */,
 				CFCA91CDAF232411051A072C /* KeypadView.swift */,
 				3E4606F72EB07983F4BEDC80 /* ResultViews.swift */,
+				B54D62F835F9BDA3914C2349 /* OnboardingView.swift */,
+				6A4D04B034AC1271310B4D3E /* RootView.swift */,
 			);
 			name = Views;
 			path = Views;
@@ -380,6 +386,8 @@
 				A067136B966764CEBA861C32 /* ButtonStyles.swift in Sources */,
 				D08B7FC8772E588A63ED23A0 /* ElephantMark.swift in Sources */,
 				59197B7CDBC9930F21101292 /* Typography.swift in Sources */,
+				2BF2C6C0FCE390DCA0C44119 /* OnboardingView.swift in Sources */,
+				AB5D755FC285EE0A03DF63CE /* RootView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -539,6 +547,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"fember/Preview Content\"";
 				DEVELOPMENT_TEAM = QA8E8RMHCT;
 				ENABLE_PREVIEWS = YES;
@@ -547,7 +556,8 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.fember.fember;
+				MARKETING_VERSION = 2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fember.universal;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -560,6 +570,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"fember/Preview Content\"";
 				DEVELOPMENT_TEAM = QA8E8RMHCT;
 				ENABLE_PREVIEWS = YES;
@@ -568,7 +579,8 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.fember.fember;
+				MARKETING_VERSION = 2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fember.universal;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -589,7 +601,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.fember.femberTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fember.universal.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -611,7 +623,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.fember.femberTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fember.universal.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -631,7 +643,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.fember.femberUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fember.universal.uitests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -651,7 +663,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.fember.femberUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fember.universal.uitests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";

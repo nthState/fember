@@ -58,7 +58,9 @@ You need Xcode 16 or later. The app targets iOS 17 and later, because it uses th
 open fember.xcodeproj
 ```
 
-Select the `fember` scheme and run. You'll need to choose your own signing team under *Signing & Capabilities*. Run the tests with Cmd-U.
+Select the `fember` scheme and run. The project is set up for the App Store bundle ID `com.fember.universal` and its signing team; to run it under your own account, change both under *Signing & Capabilities*. Run the tests with Cmd-U.
+
+The app is universal: it runs on iPhone and iPad, with the game kept to a comfortable column on the wider screen.
 
 ## Code layout
 
@@ -80,9 +82,14 @@ fember/
     Typography.swift       Space Grotesk, as SwiftUI fonts
     Fonts/                 Space Grotesk SemiBold and Bold, and the OFL licence
   Views/                   SwiftUI screens and components
+    RootView.swift         Shows the introduction on first launch, then the start screen
+    OnboardingView.swift   The two introduction screens, also shown from "How to play"
   Assets.xcassets/         App icon, accent colour and launch colour
 femberTests/               Unit tests for the game logic, the async session and the bundled fonts
+AppStore/                  Listing text, privacy policy and screenshots for App Store Connect
 ```
+
+How to submit the app is in [`AppStore/README.md`](AppStore/README.md).
 
 The game logic has no UI dependencies. `GameSession` takes its timing and its source of digits as parameters, so the tests run instantly and deterministically without real timers.
 
