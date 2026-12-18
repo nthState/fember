@@ -11,6 +11,39 @@ private struct GameLaunch: Identifiable {
   let settings: GameSettings
 }
 
+/// The elephant, the name, and the tagline, at the top of the start screen.
+private struct BrandHeader: View {
+
+  var body: some View {
+    VStack(spacing: 6) {
+      ElephantMark()
+        .frame(width: 150, height: 150)
+        .overlay(alignment: .topTrailing) {
+          Text("748")
+            .font(.system(.footnote, design: .rounded, weight: .bold))
+            .monospacedDigit()
+            .tracking(1)
+            .foregroundStyle(Theme.night)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 5)
+            .background(Theme.accent, in: Capsule())
+        }
+
+      Text("fember")
+        .font(.system(size: 46, weight: .semibold))
+        .tracking(-1)
+        .foregroundStyle(Theme.text)
+        .accessibilityAddTraits(.isHeader)
+
+      Text("Hold on to it.")
+        .font(.subheadline)
+        .foregroundStyle(.secondary)
+    }
+    .frame(maxWidth: .infinity)
+    .padding(.top, 8)
+  }
+}
+
 /// The start screen: pick a mode and pace, see your best scores, and begin.
 struct HomeView: View {
 
@@ -26,69 +59,78 @@ struct HomeView: View {
   @State private var launch: GameLaunch?
 
   var body: some View {
-    NavigationStack {
-      Form {
-        Section("Mode") {
-          Picker("Mode", selection: $mode) {
-            ForEach(GameMode.allCases) { option in
-              Text(option.title).tag(option)
-            }
-          }
-          .pickerStyle(.segmented)
+    Form {
+      Section {
+        BrandHeader()
+          .listRowBackground(Color.clear)
+          .listRowInsets(EdgeInsets())
+      }
 
-          Text(mode.summary)
-            .font(.footnote)
-            .foregroundStyle(.secondary)
-        }
-
-        Section("Rounds") {
-          Picker("Rounds", selection: $style) {
-            ForEach(PlayStyle.allCases) { option in
-              Text(option.title).tag(option)
-            }
-          }
-          .pickerStyle(.segmented)
-
-          Text(style.summary)
-            .font(.footnote)
-            .foregroundStyle(.secondary)
-
-          if style == .fixedLength {
-            Stepper(fixedLabel, value: $fixedLength, in: 1...Progression.maximumLength)
-          } else {
-            Stepper(startingLabel, value: $startingLength, in: 1...10)
+      Section("Mode") {
+        Picker("Mode", selection: $mode) {
+          ForEach(GameMode.allCases) { option in
+            Text(option.title).tag(option)
           }
         }
+        .pickerStyle(.segmented)
 
-        Section {
-          VStack(alignment: .leading, spacing: 8) {
-            Text(String(format: "%.1f seconds per digit", secondsPerDigit))
-            Slider(value: $secondsPerDigit, in: 0.2...2.0, step: 0.1)
+        Text(mode.summary)
+          .font(.footnote)
+          .foregroundStyle(.secondary)
+      }
+      .listRowBackground(Theme.surface)
+
+      Section("Rounds") {
+        Picker("Rounds", selection: $style) {
+          ForEach(PlayStyle.allCases) { option in
+            Text(option.title).tag(option)
           }
-        } header: {
-          Text("Speed")
-        } footer: {
-          Text(paceFooter)
         }
+        .pickerStyle(.segmented)
 
-        Section {
-          LabeledContent(GameMode.sequence.title, value: bestText(bestSequence))
-          LabeledContent(GameMode.flash.title, value: bestText(bestFlash))
-          if style == .fixedLength {
-            LabeledContent(streakLabel, value: bestText(bestStreak))
-          }
-        } header: {
-          Text("Your best")
-        } footer: {
-          Text(
-            "Climbing games record the longest number you got right. Fixed-length games record your longest streak of right answers at that length."
-          )
+        Text(style.summary)
+          .font(.footnote)
+          .foregroundStyle(.secondary)
+
+        if style == .fixedLength {
+          Stepper(fixedLabel, value: $fixedLength, in: 1...Progression.maximumLength)
+        } else {
+          Stepper(startingLabel, value: $startingLength, in: 1...10)
         }
       }
-      .navigationTitle("Fember")
-      .safeAreaInset(edge: .bottom) {
-        startButton
+      .listRowBackground(Theme.surface)
+
+      Section {
+        VStack(alignment: .leading, spacing: 8) {
+          Text(String(format: "%.1f seconds per digit", secondsPerDigit))
+          Slider(value: $secondsPerDigit, in: 0.2...2.0, step: 0.1)
+        }
+      } header: {
+        Text("Speed")
+      } footer: {
+        Text(paceFooter)
       }
+      .listRowBackground(Theme.surface)
+
+      Section {
+        LabeledContent(GameMode.sequence.title, value: bestText(bestSequence))
+        LabeledContent(GameMode.flash.title, value: bestText(bestFlash))
+        if style == .fixedLength {
+          LabeledContent(streakLabel, value: bestText(bestStreak))
+        }
+      } header: {
+        Text("Your best")
+      } footer: {
+        Text(
+          "Climbing games record the longest number you got right. Fixed-length games record your longest streak of right answers at that length."
+        )
+      }
+      .listRowBackground(Theme.surface)
+    }
+    .scrollContentBackground(.hidden)
+    .background(Theme.ground)
+    .safeAreaInset(edge: .bottom) {
+      startButton
     }
     .fullScreenCover(item: $launch) { launch in
       GameView(settings: launch.settings)
@@ -107,13 +149,12 @@ struct HomeView: View {
       )
     } label: {
       Text("Start")
-        .font(.title3.bold())
-        .frame(maxWidth: .infinity)
     }
-    .buttonStyle(.borderedProminent)
-    .controlSize(.large)
-    .padding()
-    .background(.bar)
+    .buttonStyle(PrimaryButtonStyle())
+    .padding(.horizontal)
+    .padding(.top, 12)
+    .padding(.bottom, 8)
+    .background(Theme.ground)
   }
 
   private var startingLabel: String {
@@ -149,4 +190,6 @@ struct HomeView: View {
 
 #Preview {
   HomeView()
+    .preferredColorScheme(.dark)
+    .tint(Theme.accent)
 }

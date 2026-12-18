@@ -21,9 +21,12 @@
 		744CE1250F7043A7B6E1FDF2 /* ScoreStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15C23E18F3A5A6B06E4A80B9 /* ScoreStoreTests.swift */; };
 		86F59CA956C44338B462B499 /* KeypadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFCA91CDAF232411051A072C /* KeypadView.swift */; };
 		8D29601B853492E22A833F5E /* GameSessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1FDFE33001D9F9EF8D4F21C /* GameSessionTests.swift */; };
+		A067136B966764CEBA861C32 /* ButtonStyles.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE6F6C9C9C4F2603C5077D81 /* ButtonStyles.swift */; };
+		B13978CE2F4173CA548E6758 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5BF7C10531861D0FE862666 /* Theme.swift */; };
 		C10BA9DC0CF69DDCE8DDBE2C /* ResultViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E4606F72EB07983F4BEDC80 /* ResultViews.swift */; };
 		C47D4DB8CCA0FCF4017AAF7F /* Progression.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68D935F1102E066CD6CABD44 /* Progression.swift */; };
 		CB4075C9094A4C191DC05A2B /* GameMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5B27607AA1E7E13E23A8171 /* GameMode.swift */; };
+		D08B7FC8772E588A63ED23A0 /* ElephantMark.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9342C88FCD761AD237FBDE9 /* ElephantMark.swift */; };
 		D1F76921A13BD6B5B4572920 /* GameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E469758228C8CA28CA7D2A0B /* GameView.swift */; };
 		DD9EB846491AD4361E0BF7E9 /* ScoreStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7E47014445E8C1FAB1CBDFC /* ScoreStore.swift */; };
 		F3365DE6762DED20FC4B82FF /* DigitViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 162A167D45F3B65114F16024 /* DigitViews.swift */; };
@@ -67,9 +70,12 @@
 		68D935F1102E066CD6CABD44 /* Progression.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Progression.swift; sourceTree = "<group>"; };
 		96145804C4F9C1C5FC0AFF5E /* HomeView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		9F64185A7AF16A79BCEFCBB8 /* DigitSequenceTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DigitSequenceTests.swift; sourceTree = "<group>"; };
+		A9342C88FCD761AD237FBDE9 /* ElephantMark.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ElephantMark.swift; sourceTree = "<group>"; };
+		BE6F6C9C9C4F2603C5077D81 /* ButtonStyles.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ButtonStyles.swift; sourceTree = "<group>"; };
 		C3F8DA602AADDC0D1BAFA1BB /* GameSession.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GameSession.swift; sourceTree = "<group>"; };
 		CFCA91CDAF232411051A072C /* KeypadView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KeypadView.swift; sourceTree = "<group>"; };
 		D5B27607AA1E7E13E23A8171 /* GameMode.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GameMode.swift; sourceTree = "<group>"; };
+		D5BF7C10531861D0FE862666 /* Theme.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		E469758228C8CA28CA7D2A0B /* GameView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GameView.swift; sourceTree = "<group>"; };
 		E7E47014445E8C1FAB1CBDFC /* ScoreStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ScoreStore.swift; sourceTree = "<group>"; };
 		F1FDFE33001D9F9EF8D4F21C /* GameSessionTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GameSessionTests.swift; sourceTree = "<group>"; };
@@ -100,6 +106,17 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		360C5FE4D148F380E6DB1608 /* Brand */ = {
+			isa = PBXGroup;
+			children = (
+				D5BF7C10531861D0FE862666 /* Theme.swift */,
+				BE6F6C9C9C4F2603C5077D81 /* ButtonStyles.swift */,
+				A9342C88FCD761AD237FBDE9 /* ElephantMark.swift */,
+			);
+			name = Brand;
+			path = Brand;
+			sourceTree = "<group>";
+		};
 		678F7AC823AEB9210032CA72 = {
 			isa = PBXGroup;
 			children = (
@@ -129,6 +146,7 @@
 				0E6D367B3807D077C304BD49 /* FemberApp.swift */,
 				DE6759C2D3F942B2850EB7B6 /* Game */,
 				983006DEEC54DA5522CFFC5A /* Views */,
+				360C5FE4D148F380E6DB1608 /* Brand */,
 			);
 			path = fember;
 			sourceTree = "<group>";
@@ -333,6 +351,9 @@
 				86F59CA956C44338B462B499 /* KeypadView.swift in Sources */,
 				C10BA9DC0CF69DDCE8DDBE2C /* ResultViews.swift in Sources */,
 				4E1D5F49D149E855790E9876 /* PlayStyle.swift in Sources */,
+				B13978CE2F4173CA548E6758 /* Theme.swift in Sources */,
+				A067136B966764CEBA861C32 /* ButtonStyles.swift in Sources */,
+				D08B7FC8772E588A63ED23A0 /* ElephantMark.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -489,6 +510,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_ASSET_PATHS = "\"fember/Preview Content\"";
 				DEVELOPMENT_TEAM = QA8E8RMHCT;
@@ -509,6 +531,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_ASSET_PATHS = "\"fember/Preview Content\"";
 				DEVELOPMENT_TEAM = QA8E8RMHCT;

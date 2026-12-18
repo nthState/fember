@@ -15,29 +15,38 @@ struct FeedbackView: View {
     VStack(spacing: 20) {
       Image(systemName: feedback.isCorrect ? "checkmark.circle.fill" : "xmark.circle.fill")
         .font(.system(size: 64))
-        .foregroundStyle(feedback.isCorrect ? Color.green : Color.red)
+        .foregroundStyle(feedback.isCorrect ? Theme.success : Theme.accent)
 
       Text(feedback.isCorrect ? "Well done!" : "Not quite")
         .font(.title.bold())
 
       if let note = streakNote {
-        Text(note.text)
-          .font(.headline)
-          .foregroundStyle(note.isNewBest ? Color.orange : Color.secondary)
+        if note.isNewBest {
+          Text(note.text)
+            .font(.footnote.bold())
+            .foregroundStyle(Theme.night)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 6)
+            .background(Theme.accent, in: Capsule())
+        } else {
+          Text(note.text)
+            .font(.headline)
+            .foregroundStyle(.secondary)
+        }
       }
 
       if !feedback.isCorrect {
         VStack(spacing: 12) {
           labelledRow(
             "It was",
-            items: feedback.target.map { DigitRow.Item(character: $0, colour: Color.primary) }
+            items: feedback.target.map { DigitRow.Item(character: $0, colour: Theme.text) }
           )
           labelledRow(
             "You typed",
             items: feedback.comparison.map {
               DigitRow.Item(
                 character: $0.entered ?? "•",
-                colour: $0.isCorrect ? Color.green : Color.red
+                colour: $0.isCorrect ? Theme.success : Theme.accent
               )
             }
           )
@@ -51,8 +60,8 @@ struct FeedbackView: View {
 
       if let buttonTitle {
         Button(buttonTitle, action: onContinue)
-          .buttonStyle(.borderedProminent)
-          .controlSize(.large)
+          .buttonStyle(PrimaryButtonStyle())
+          .padding(.top, 4)
       }
     }
     .padding(.horizontal)
@@ -109,10 +118,13 @@ struct SummaryView: View {
 
   var body: some View {
     VStack(spacing: 16) {
+      ElephantMark()
+        .frame(width: 96, height: 96)
+
       if summary.isNewBest {
         Label("New best!", systemImage: "star.fill")
           .font(.headline)
-          .foregroundStyle(Color.orange)
+          .foregroundStyle(Theme.accent)
       }
 
       Text("\(summary.span)")
@@ -129,19 +141,12 @@ struct SummaryView: View {
       }
 
       VStack(spacing: 12) {
-        Button(action: onPlayAgain) {
-          Text("Play again")
-            .frame(maxWidth: .infinity)
-        }
-        .buttonStyle(.borderedProminent)
+        Button("Play again", action: onPlayAgain)
+          .buttonStyle(PrimaryButtonStyle())
 
-        Button(action: onDone) {
-          Text("Done")
-            .frame(maxWidth: .infinity)
-        }
-        .buttonStyle(.bordered)
+        Button("Done", action: onDone)
+          .buttonStyle(SecondaryButtonStyle())
       }
-      .controlSize(.large)
       .padding(.top, 24)
     }
     .padding(.horizontal)

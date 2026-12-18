@@ -15,7 +15,6 @@ struct KeypadView: View {
   let onDelete: () -> Void
 
   private let rows: [[Int]] = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
-  private let keyHeight: CGFloat = 60
 
   var body: some View {
     VStack(spacing: 12) {
@@ -29,16 +28,15 @@ struct KeypadView: View {
 
       HStack(spacing: 12) {
         Color.clear
-          .frame(maxWidth: .infinity, minHeight: keyHeight)
+          .frame(maxWidth: .infinity, minHeight: KeyButtonStyle.height)
 
         key(0)
 
         Button(action: onDelete) {
           Image(systemName: "delete.left")
             .font(.title2)
-            .frame(maxWidth: .infinity, minHeight: keyHeight)
         }
-        .buttonStyle(.bordered)
+        .buttonStyle(KeyButtonStyle())
         .accessibilityLabel("Delete")
       }
     }
@@ -50,13 +48,14 @@ struct KeypadView: View {
     } label: {
       Text("\(digit)")
         .font(.title.weight(.semibold))
-        .frame(maxWidth: .infinity, minHeight: keyHeight)
     }
-    .buttonStyle(.bordered)
+    .buttonStyle(KeyButtonStyle())
   }
 }
 
 #Preview {
   KeypadView(onDigit: { _ in }, onDelete: {})
     .padding()
+    .background(Theme.ground)
+    .preferredColorScheme(.dark)
 }

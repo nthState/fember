@@ -33,6 +33,21 @@ Whether the numbers keep getting longer. Either choice works with either mode.
 - **Digits**: for climbing, how many digits the first round has (default 2). For fixed length, how many digits every round has (default 6, up to 20).
 - **Time per digit**: how long each digit is shown. In "all at once" mode the number stays up for this long for every digit it has, so both modes give you the same viewing time.
 
+## Look and feel
+
+Fember is a small elephant, because elephants never forget. The colour scheme is called Dusk: a deep blue evening, a soft blue elephant, and one warm amber light that points at whatever you should do next. The app is dark only.
+
+| Name   | Hex       | Used for                                       |
+| ------ | --------- | ---------------------------------------------- |
+| Night  | `#141B2D` | Screen backgrounds, and text that sits on amber |
+| Dusk   | `#1F2942` | Cards, rows and keys                           |
+| Haze   | `#8FA3D1` | The elephant                                   |
+| Moon   | `#EEF1F8` | Text, and the tusks                            |
+| Amber  | `#FFB547` | Buttons, highlights, near misses               |
+| Teal   | `#4FD1C5` | Right answers                                  |
+
+The elephant is drawn in code (`Brand/ElephantMark.swift`), and the app icon is the same drawing. Wrong digits are shown in amber rather than red: a slip is a near miss, not a failure.
+
 ## Building
 
 You need Xcode 16 or later. The app targets iOS 17 and later, because it uses the Observation framework (`@Observable`).
@@ -56,7 +71,12 @@ fember/
     GameMode.swift         One by one, or all at once
     PlayStyle.swift        Climb, or fixed length
     ScoreStore.swift       Best scores, kept in UserDefaults
+  Brand/
+    Theme.swift            The Dusk colours
+    ButtonStyles.swift     Primary, secondary and keypad buttons
+    ElephantMark.swift     The elephant, drawn with Canvas
   Views/                   SwiftUI screens and components
+  Assets.xcassets/         App icon, accent colour and launch colour
 femberTests/               Unit tests for the game logic and the async session
 ```
 

@@ -31,6 +31,8 @@ struct GameView: View {
       .disabled(!isAnswering)
     }
     .padding()
+    .foregroundStyle(Theme.text)
+    .background(Theme.ground.ignoresSafeArea())
     .onAppear { session.start() }
     .onDisappear { session.stop() }
   }
@@ -136,4 +138,6 @@ struct GameView: View {
 
 #Preview {
   GameView(settings: GameSettings())
+    .preferredColorScheme(.dark)
+    .tint(Theme.accent)
 }
